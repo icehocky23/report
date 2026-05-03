@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>雷克斯儀器-完整紀錄單</title>
+    
+    <!-- PWA App 化設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="雷克斯紀錄">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/180/0056b3/ffffff?text=REX">
+
+    <style>
+        :root { --rex-blue: #0056b3; }
+        * { -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            font-family: -apple-system, "Microsoft JhengHei", sans-serif; 
+            padding: 10px; line-height: 1.4; color: #333; 
+            background-color: #f8f9fa; 
+            overscroll-behavior: none; /* 防止 iOS 橡皮筋回彈 */
+        }
+
+        .page { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 800px; margin: auto; }
+        .header { text-align: center; border-bottom: 2px solid var(--rex-blue); margin-bottom: 15px; padding-bottom: 10px; }
+        .section-title { background: var(--rex-blue); color: white !important; padding: 8px 12px; font-weight: bold; margin-top: 20px; border-radius: 4px; font-size: 16px; -webkit-print-color-adjust: exact; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; table-layout: fixed; }
+        th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; }
+        th { background: #f2f2f2; }
+        
+        input[type="text"], input[type="date"], textarea { 
+            width: 95%; border: 1px solid #ccc; padding: 8px; border-radius: 4px; font-size: 16px; 
+            background: transparent; outline: none;
+        }
+
+        .item-label { font-weight: bold; color: var(--rex-blue); margin: 8px 0 4px 0; display: block; font-size: 14px; }
+        .checkbox-item { display: inline-block; margin-right: 8px; margin-bottom: 8px; white-space: nowrap; font-size: 13px; }
+        
+        /* 簽名區優化 */
+        .sig-container { 
+            border: 2px dashed #999; background: #fff; margin: 10px 0; height: 220px; 
+            touch-action: none; position: relative; overflow: hidden;
+        }
+        #sig-canvas { width: 100%; height: 100%; cursor: crosshair; }
+
+        .btn-group { text-align: center; margin: 30px 0 50px 0; }
+        .btn-print { background: var(--rex-blue); color: white; padding: 15px; border: none; border-radius: 30px; font-weight: bold; font-size: 18px; width: 90%; }
+        .btn-clear { background: #666; color: white; padding: 8px 15px; border: none; border-radius: 4px; font-size: 12px; margin-top: 5px; }
+
+        /* 列印優化：確保輸入框內容與顏色正確顯示 */
+        @media print { 
+            .btn-group, .btn-clear { display: none !important; } 
+            body { background: white; padding: 0; } 
+            .page { box-shadow: none; border: none; }
+            input, textarea { border: none !important; padding: 0 !important; }
+            .section-title { background: var(--rex-blue) !important; color: white !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <h2 style="margin:0;">雷克斯儀器有限公司</h2>
+        <p style="font-size:11px;">新北市板橋區四川路二段269號12F | (02)2950-6881</p>
+    </div>
+
+    <div class="section-title">一、基本資訊</div>
+    <div style="padding:10px 0;">
+        <p>業主：<input type="text" placeholder="請輸入姓名"></p>
+        <p>檢測地址：<input type="text" value="台北市內湖區康寧路三段165巷14弄7號"></p>
+        <p>檢測日期：<input type="date" id="currentDate"></p>
+        <p>檢測人員：<input type="text" value="黃慶軒"></p>
+    </div>
+
+    <div class="section-title">二、滲漏檢測表</div>
+    <table>
+        <thead><tr><th width="22%">地點</th><th>檢測內容與結果</th></tr></thead>
+        <tbody id="main-table">
+            <script>
+                const zones = ["房間", "廚房", "衛浴", "客廳", "陽台", "走廊玄關", "屋頂", "其他"];
+                zones.forEach((name, i) => {
+                    document.write(`
+                    <tr>
+                        <td><b>${i+1}. ${name}</b> ${i === 7 ? '<input type="text" style="width:50px; border-bottom:1px solid #ccc;">' : ''}</td>
+                        <td>
+                            <span class="item-label">● 檢測位置：</span>
+                            <div class="checkbox-group">
+                                ${["天花板/樓板", "牆面", "地板", "窗框", "排水管", "給水管"].map(t => `<span class="checkbox-item"><input type="checkbox">${t}</span>`).join('')}
+                                <span class="checkbox-item">其他<input type="text" style="width:40px; border:none; border-bottom:1px solid #ccc;"></span>
+                            </div>
+                            <span class="item-label">● 檢測項目：</span>
+                            <div class="checkbox-group">
+                                ${["目視照片紀錄","內視鏡", "數位壓力表", "灑水測試", "浸泡測試", "色素測試", "水分計", "熱像儀"].map(t => `<span class="checkbox-item"><input type="checkbox">${t}</span>`).join('')}
+                                <span class="checkbox-item">其他<input type="text" style="width:40px; border:none; border-bottom:1px solid #ccc;"></span>
+                            </div>
+                            <span class="item-label">● 檢測結果：</span>
+                            <div class="checkbox-group">
+                                <span class="checkbox-item"><input type="checkbox">無異常</span> <span class="checkbox-item"><input type="checkbox">有異常</span><br>
+                                異常原因：<input type="text" style="width:70%; border:none; border-bottom:1px solid #ccc;" placeholder="可編輯文字">
+                            </div>
+                        </td>
+                    </tr>
+                    `);
+                });
+            </script>
+        </tbody>
+    </table>
+
+    <div class="section-title">三、檢測補充說明</div>
+    <textarea rows="5" style="margin-top:10px;" placeholder="請輸入說明文字..."></textarea>
+
+    <div class="section-title">四、確認檢測結果</div>
+    <div style="padding:10px 0;">
+        <input type="radio" name="res" id="r1"> <label for="r1">已確認主要漏水原因</label><br>
+        <input type="radio" name="res" id="r2"> <label for="r2">未確認漏水原因</label>
+        <p style="margin-top:15px; font-weight:bold;">業主簽名：</p>
+        <div class="sig-container">
+            <canvas id="sig-canvas"></canvas>
+        </div>
+        <button class="btn-clear" onclick="clearSig()">清除簽名</button>
+    </div>
+
+    <div class="section-title">五、費用及收款方式</div>
+    <div style="padding:10px 0;">
+        <p>本次收費：NTD$ <input type="text" style="width:100px; border-bottom:1px solid #ccc;" value="20000"> 元</p>
+        <p>收款方式：
+            <input type="checkbox"> 現金 
+            <input type="checkbox"> 匯款(末五碼：<input type="text" style="width:80px; border:none; border-bottom:1px solid #ccc;">)
+        </p>
+    </div>
+
+    <div class="section-title">六、注意事項</div>
+    <ol style="font-size:12px; color:#666; padding-left:20px;">
+        <li>本次檢測依當下現場可觀測範圍與條件進行，若需破壞性檢測，請另行協商。</li>
+        <li>本記錄單係現場檢測紀錄與研判建議之彙整，供修繕參考使用。</li>
+	<li>檢測作業以現場觀察與現場即時說明為主。一旦現場的檢測說明已結束，即視為該次說明義務已履行完畢。若甲方及其相關人士（請見下方第三條）提前離場、未全程參與、逾時或未到，則視同已放棄該階段之現場說明權益，乙方於該行為結束後不再負擔任何形式（含電話、訊息、語音、通訊軟體、後續現場）之重複說明或補行說明義務。</li>
+	<li>若甲方於檢測後要求乙方為未到場之人員進行補行說明、另行講解檢測內容或提供追加說明，甲方同意支付 事後說明費新臺幣參仟元整（NT$3,000）/小時。 ※此費用不包含再次檢測，若需複檢將另行報價。</li>
+    </ol>
+
+    <div class="btn-group">
+        <button class="btn-print" onclick="window.print()">✅ 生成 PDF 報告 / 列印</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById("sig-canvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    // 自動設定今天日期
+    document.getElementById('currentDate').valueAsDate = new Date();
+
+    function resizeCanvas() {
+        const container = canvas.parentElement;
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = container.offsetWidth * ratio;
+        canvas.height = container.offsetHeight * ratio;
+        canvas.style.width = container.offsetWidth + "px";
+        canvas.style.height = container.offsetHeight + "px";
+        ctx.scale(ratio, ratio);
+        ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    }
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    const startDraw = (e) => { 
+        drawing = true; 
+        const pos = getPos(e); 
+        ctx.beginPath(); 
+        ctx.moveTo(pos.x, pos.y); 
+        if(e.cancelable) e.preventDefault(); 
+    };
+
+    const moveDraw = (e) => { 
+        if(!drawing) return; 
+        const pos = getPos(e); 
+        ctx.lineTo(pos.x, pos.y); 
+        ctx.stroke(); 
+        if(e.cancelable) e.preventDefault(); 
+    };
+
+    const stopDraw = () => { drawing = false; ctx.closePath(); };
+
+    // 事件監聽
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    canvas.addEventListener("touchend", stopDraw);
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", stopDraw);
+    window.addEventListener("resize", resizeCanvas);
+
+    window.onload = resizeCanvas;
+    function clearSig() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+</script>
+</body>
+</html>
