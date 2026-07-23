@@ -17,31 +17,37 @@
         
         body { 
             font-family: -apple-system, "Microsoft JhengHei", sans-serif; 
-            padding: 10px; line-height: 1.5; color: #333; 
+            padding: 10px; line-height: 1.4; color: #333; 
             background-color: #f8f9fa; 
             overscroll-behavior: none; /* 防止 iOS 橡皮筋回彈 */
         }
 
-        .page { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 800px; margin: auto; }
+        .page { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 800px; margin: auto; }
         .header { text-align: center; border-bottom: 2px solid var(--rex-blue); margin-bottom: 15px; padding-bottom: 10px; }
         .section-title { background: var(--rex-blue); color: white !important; padding: 8px 12px; font-weight: bold; margin-top: 20px; border-radius: 4px; font-size: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         
-        /* 彈性輸入欄位：支援寬度向右延伸、過長時自動撐高不被遮擋 */
-        .info-row { display: flex; align-items: flex-start; margin: 8px 0; flex-wrap: wrap; gap: 5px; }
-        .info-label { white-space: nowrap; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; table-layout: fixed; }
+        th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; overflow: visible; }
+        th { background: #f2f2f2; }
         
+        input[type="text"], input[type="date"], textarea { 
+            width: 95%; border: 1px solid #ccc; padding: 8px; border-radius: 4px; font-size: 16px; 
+            background: transparent; outline: none; 
+        }
+
+        /* 可自動伸縮的底線輸入框（用於表格及細項） */
         .auto-input {
             display: inline-block;
-            min-width: 60px;
+            min-width: 50px;
             max-width: 100%;
             border: none;
-            border-bottom: 1px solid #666;
-            padding: 2px 5px;
-            font-size: 15px;
+            border-bottom: 1px solid #ccc;
+            padding: 1px 4px;
+            font-size: 13px;
             outline: none;
             background: transparent;
-            white-space: pre-wrap;     /* 保持換行與空格 */
-            word-break: break-all;      /* 防止超長單字/連續字爆版 */
+            white-space: pre-wrap;     /* 支援換行 */
+            word-break: break-all;      /* 支援長文字折行不被擋住 */
             vertical-align: bottom;
         }
         
@@ -50,43 +56,31 @@
             color: #999;
         }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; table-layout: fixed; }
-        th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; overflow: visible; }
-        th { background: #f2f2f2; }
-        
-        input[type="date"] {
-            border: none; border-bottom: 1px solid #666; padding: 2px 5px; font-size: 15px; background: transparent; outline: none;
-        }
-
         .item-label { font-weight: bold; color: var(--rex-blue); margin: 8px 0 4px 0; display: block; font-size: 14px; }
-        .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
         .checkbox-item { display: inline-flex; align-items: center; font-size: 13px; white-space: nowrap; }
         .checkbox-item input { margin-right: 3px; }
         
         /* 簽名區優化 */
         .sig-container { 
-            border: 2px dashed #999; background: #fff; margin: 10px 0; height: 200px; 
+            border: 2px dashed #999; background: #fff; margin: 10px 0; height: 220px; 
             touch-action: none; position: relative; overflow: hidden;
         }
         #sig-canvas { width: 100%; height: 100%; cursor: crosshair; }
 
-        .btn-group { text-align: center; margin: 30px 0 30px 0; }
-        .btn-print { background: var(--rex-blue); color: white; padding: 15px 30px; border: none; border-radius: 30px; font-weight: bold; font-size: 18px; width: 90%; max-width: 400px; cursor: pointer; }
-        .btn-clear { background: #666; color: white; padding: 6px 12px; border: none; border-radius: 4px; font-size: 12px; margin-top: 5px; cursor: pointer; }
-        .btn-add-row { background: #28a745; color: white; border: none; border-radius: 3px; padding: 3px 8px; font-size: 11px; cursor: pointer; margin-left: 5px; }
+        .btn-group { text-align: center; margin: 30px 0 50px 0; }
+        .btn-print { background: var(--rex-blue); color: white; padding: 15px; border: none; border-radius: 30px; font-weight: bold; font-size: 18px; width: 90%; cursor: pointer; }
+        .btn-clear { background: #666; color: white; padding: 8px 15px; border: none; border-radius: 4px; font-size: 12px; margin-top: 5px; cursor: pointer; }
+        .btn-add-row { background: #28a745; color: white; border: none; border-radius: 3px; padding: 2px 6px; font-size: 11px; cursor: pointer; margin-left: 5px; }
 
-        textarea {
-            width: 100%; border: 1px solid #ccc; padding: 8px; border-radius: 4px; font-size: 14px; outline: none; resize: vertical; margin-top: 8px;
-        }
-
-        /* 列印與產出 PDF 專用優化 */
+        /* 列印優化：確保輸入框內容與顏色正確顯示 */
         @media print { 
             .btn-group, .btn-clear, .btn-add-row { display: none !important; } 
             body { background: white; padding: 0; } 
-            .page { box-shadow: none; border: none; padding: 0; }
+            .page { box-shadow: none; border: none; padding: 0; } 
+            input, textarea { border: none !important; padding: 0 !important; } 
             .auto-input { border-bottom: 1px solid #000 !important; }
-            textarea { border: 1px solid #999 !important; }
-            .section-title { background: var(--rex-blue) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .section-title { background: var(--rex-blue) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } 
         }
     </style>
 </head>
@@ -95,22 +89,23 @@
 <div class="page">
     <div class="header">
         <h2 style="margin:0;">雷克斯儀器有限公司</h2>
-        <p style="font-size:11px; margin: 4px 0 0 0;">新北市板橋區四川路二段269號12F | (02)2950-6881</p>
+        <p style="font-size:11px; margin-top:5px;">新北市板橋區四川路二段269號12F | (02)2950-6881</p>
     </div>
 
+    <!-- 原始基本資訊排版 -->
     <div class="section-title">一、基本資訊</div>
     <div style="padding:10px 0;">
-        <div class="info-row"><span class="info-label">業主：</span><span class="auto-input" contenteditable="true" placeholder="請輸入姓名"></span></div>
-        <div class="info-row"><span class="info-label">檢測地址：</span><span class="auto-input" contenteditable="true" style="flex:1;">台北市</span></div>
-        <div class="info-row"><span class="info-label">檢測日期：</span><input type="date" id="currentDate"></div>
-        <div class="info-row"><span class="info-label">檢測人員：</span><span class="auto-input" contenteditable="true">黃慶軒</span></div>
+        <p>業主：<input type="text" placeholder="請輸入姓名" style="width: 80%;"></p>
+        <p>檢測地址：<input type="text" value="台北市內湖區康寧路三段165巷14弄7號" style="width: 80%;"></p>
+        <p>檢測日期：<input type="date" id="currentDate" style="width: auto;"></p>
+        <p>檢測人員：<input type="text" value="黃慶軒" style="width: 80%;"></p>
     </div>
 
     <div class="section-title">二、滲漏檢測表</div>
     <table>
         <thead>
             <tr>
-                <th width="24%">
+                <th width="22%">
                     地點 
                     <button class="btn-add-row" onclick="addZoneRow()">＋新增</button>
                 </th>
@@ -118,18 +113,18 @@
             </tr>
         </thead>
         <tbody id="main-table">
-            <!-- 由 JavaScript 動態生成初始地點表格 -->
+            <!-- 由 JavaScript 動態生成地點表格 -->
         </tbody>
     </table>
 
     <div class="section-title">三、檢測補充說明</div>
-    <textarea rows="4" placeholder="請輸入補充說明文字..."></textarea>
+    <textarea rows="5" style="margin-top:10px;" placeholder="請輸入說明文字..."></textarea>
 
     <div class="section-title">四、確認檢測結果</div>
     <div style="padding:10px 0;">
-        <label><input type="radio" name="res" id="r1"> 已確認主要漏水原因</label><br>
-        <label><input type="radio" name="res" id="r2"> 未確認漏水原因</label>
-        <p style="margin-top:15px; font-weight:bold; margin-bottom:5px;">業主簽名：</p>
+        <input type="radio" name="res" id="r1"> <label for="r1">已確認主要漏水原因</label><br>
+        <input type="radio" name="res" id="r2"> <label for="r2">未確認漏水原因</label>
+        <p style="margin-top:15px; font-weight:bold;">業主簽名：</p>
         <div class="sig-container">
             <canvas id="sig-canvas"></canvas>
         </div>
@@ -138,15 +133,11 @@
 
     <div class="section-title">五、費用及收款方式</div>
     <div style="padding:10px 0;">
-        <div class="info-row">
-            <span class="info-label">本次收費：NTD$</span>
-            <span class="auto-input" contenteditable="true" style="min-width:60px;">20000</span> 元
-        </div>
-        <div class="info-row" style="margin-top:8px;">
-            <span class="info-label">收款方式：</span>
-            <label class="checkbox-item"><input type="checkbox"> 現金</label> 
-            <label class="checkbox-item"><input type="checkbox"> 匯款（末五碼：<span class="auto-input" contenteditable="true" style="min-width:50px;"></span>）</label>
-        </div>
+        <p>本次收費：NTD$ <input type="text" style="width:100px; border-bottom:1px solid #ccc;" value="20000"> 元</p>
+        <p>收款方式：
+            <input type="checkbox"> 現金 
+            <input type="checkbox"> 匯款(末五碼：<input type="text" style="width:80px; border:none; border-bottom:1px solid #ccc;">)
+        </p>
     </div>
 
     <div class="section-title">六、注意事項</div>
@@ -166,10 +157,10 @@
     const zones = ["房間", "廚房", "衛浴", "客廳", "陽台", "走廊玄關", "屋頂", "其他"];
     let zoneCount = 0;
 
-    // 產生單一地點列的 HTML 結構
+    // 動態生成單一地點欄位
     function createRowHTML(index, name = "", isCustom = false) {
         const titleContent = isCustom 
-            ? `<b>${index}. </b><span class="auto-input" contenteditable="true" placeholder="自訂地點" style="min-width:50px;">${name}</span>`
+            ? `<b>${index}. </b><span class="auto-input" contenteditable="true" placeholder="自訂地點" style="min-width:40px;">${name}</span>`
             : `<b>${index}. ${name}</b>`;
 
         return `
@@ -191,15 +182,15 @@
                     <span class="checkbox-item"><label><input type="checkbox">無異常</label></span> 
                     <span class="checkbox-item"><label><input type="checkbox">有異常</label></span>
                 </div>
-                <div class="info-row" style="margin-top: 5px;">
-                    <span class="info-label">異常原因：</span><span class="auto-input" contenteditable="true" placeholder="點擊填寫說明" style="flex:1;"></span>
+                <div style="margin-top: 6px;">
+                    <b>異常原因：</b><span class="auto-input" contenteditable="true" placeholder="點擊填寫說明（文字過長會自動換行伸縮）" style="width: 80%; min-width: 150px;"></span>
                 </div>
             </td>
         </tr>
         `;
     }
 
-    // 初始化載入表格
+    // 初始化表格
     function initTable() {
         const tbody = document.getElementById("main-table");
         zones.forEach((name) => {
@@ -208,14 +199,14 @@
         });
     }
 
-    // 動態新增地點列
+    // 點擊按鈕新增地點列
     function addZoneRow() {
         zoneCount++;
         const tbody = document.getElementById("main-table");
         tbody.insertAdjacentHTML('beforeend', createRowHTML(zoneCount, "", true));
     }
 
-    // Canvas 簽名相關邏輯
+    // 簽名板邏輯
     const canvas = document.getElementById("sig-canvas");
     const ctx = canvas.getContext("2d");
     let drawing = false;
@@ -278,6 +269,7 @@
     canvas.addEventListener("mousedown", startDraw);
     canvas.addEventListener("mousemove", moveDraw);
     window.addEventListener("mouseup", stopDraw);
+    window.addEventListener("resize", resizeCanvas);
 
     window.onload = () => {
         initTable();
