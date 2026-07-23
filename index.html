@@ -26,27 +26,32 @@
         .header { text-align: center; border-bottom: 2px solid var(--rex-blue); margin-bottom: 15px; padding-bottom: 10px; }
         .section-title { background: var(--rex-blue); color: white !important; padding: 8px 12px; font-weight: bold; margin-top: 20px; border-radius: 4px; font-size: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         
-        /* 彈性輸入欄位：自動伸縮的核心 */
-        .info-row { display: flex; align-items: center; margin: 8px 0; flex-wrap: wrap; gap: 5px; }
+        /* 彈性輸入欄位：支援寬度向右延伸、過長時自動撐高不被遮擋 */
+        .info-row { display: flex; align-items: flex-start; margin: 8px 0; flex-wrap: wrap; gap: 5px; }
         .info-label { white-space: nowrap; font-weight: bold; }
+        
         .auto-input {
             display: inline-block;
             min-width: 60px;
+            max-width: 100%;
             border: none;
             border-bottom: 1px solid #666;
             padding: 2px 5px;
             font-size: 15px;
             outline: none;
             background: transparent;
-            word-break: break-all;
+            white-space: pre-wrap;     /* 保持換行與空格 */
+            word-break: break-all;      /* 防止超長單字/連續字爆版 */
+            vertical-align: bottom;
         }
+        
         .auto-input:empty:before {
             content: attr(placeholder);
             color: #999;
         }
 
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; table-layout: fixed; }
-        th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; }
+        th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; overflow: visible; }
         th { background: #f2f2f2; }
         
         input[type="date"] {
@@ -96,7 +101,7 @@
     <div class="section-title">一、基本資訊</div>
     <div style="padding:10px 0;">
         <div class="info-row"><span class="info-label">業主：</span><span class="auto-input" contenteditable="true" placeholder="請輸入姓名"></span></div>
-        <div class="info-row"><span class="info-label">檢測地址：</span><span class="auto-input" contenteditable="true">台北市內湖區康寧路三段165巷14弄7號</span></div>
+        <div class="info-row"><span class="info-label">檢測地址：</span><span class="auto-input" contenteditable="true" style="flex:1;">台北市</span></div>
         <div class="info-row"><span class="info-label">檢測日期：</span><input type="date" id="currentDate"></div>
         <div class="info-row"><span class="info-label">檢測人員：</span><span class="auto-input" contenteditable="true">黃慶軒</span></div>
     </div>
