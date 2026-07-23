@@ -49,11 +49,6 @@
         th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; overflow: visible; }
         th { background: #f2f2f2; }
         
-        textarea { 
-            width: 95%; border: 1px solid #ccc; padding: 8px; border-radius: 4px; font-size: 16px; 
-            background: transparent; outline: none; 
-        }
-
         /* 表格內專用的動態伸縮底線輸入框 */
         .auto-input {
             display: inline-block;
@@ -71,6 +66,25 @@
         }
         
         .auto-input:empty:before {
+            content: attr(placeholder);
+            color: #999;
+        }
+
+        /* 檢測補充說明專用：動態高度自動擴充框 */
+        .auto-textarea {
+            width: 100%;
+            min-height: 100px; /* 預設約 4~5 行高度 */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px;
+            margin-top: 10px;
+            font-size: 15px;
+            outline: none;
+            background: transparent;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .auto-textarea:empty:before {
             content: attr(placeholder);
             color: #999;
         }
@@ -97,7 +111,7 @@
             .btn-group, .btn-clear, .btn-add-row { display: none !important; } 
             body { background: white; padding: 0; } 
             .page { box-shadow: none; border: none; padding: 0; } 
-            textarea { border: none !important; padding: 0 !important; } 
+            .auto-textarea { border: 1px solid #999 !important; }
             .auto-input { border-bottom: 1px solid #000 !important; }
             .section-title { background: var(--rex-blue) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } 
         }
@@ -111,7 +125,7 @@
         <p style="font-size:11px; margin-top:5px;">新北市板橋區四川路二段269號12F | (02)2950-6881</p>
     </div>
 
-    <!-- 一、基本資訊（完全對照截圖的兩行式無框排版） -->
+    <!-- 一、基本資訊 -->
     <div class="section-title">一、基本資訊</div>
     <div style="padding:15px 5px 5px 5px;">
         <div class="info-block">
@@ -135,6 +149,7 @@
         </div>
     </div>
 
+    <!-- 二、滲漏檢測表 -->
     <div class="section-title">二、滲漏檢測表</div>
     <table>
         <thead>
@@ -151,9 +166,11 @@
         </tbody>
     </table>
 
+    <!-- 三、檢測補充說明（已修改為自適應擴充框） -->
     <div class="section-title">三、檢測補充說明</div>
-    <textarea rows="5" style="margin-top:10px;" placeholder="請輸入說明文字..."></textarea>
+    <div class="auto-textarea" contenteditable="true" placeholder="請輸入說明文字...（文字過長會自動向下撐高擴充）"></div>
 
+    <!-- 四、確認檢測結果 -->
     <div class="section-title">四、確認檢測結果</div>
     <div style="padding:10px 0;">
         <input type="radio" name="res" id="r1"> <label for="r1">已確認主要漏水原因</label><br>
@@ -165,6 +182,7 @@
         <button class="btn-clear" onclick="clearSig()">清除簽名</button>
     </div>
 
+    <!-- 五、費用及收款方式 -->
     <div class="section-title">五、費用及收款方式</div>
     <div style="padding:10px 0;">
         <p>本次收費：NTD$ <input type="text" style="width:100px; border:none; border-bottom:1px solid #ccc; font-size:16px;" value="20000"> 元</p>
@@ -174,6 +192,7 @@
         </p>
     </div>
 
+    <!-- 六、注意事項 -->
     <div class="section-title">六、注意事項</div>
     <ol style="font-size:12px; color:#666; padding-left:20px; line-height: 1.6;">
         <li>本次檢測依當下現場可觀測範圍與條件進行，若需破壞性檢測，請另行協商。</li>
