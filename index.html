@@ -26,16 +26,35 @@
         .header { text-align: center; border-bottom: 2px solid var(--rex-blue); margin-bottom: 15px; padding-bottom: 10px; }
         .section-title { background: var(--rex-blue); color: white !important; padding: 8px 12px; font-weight: bold; margin-top: 20px; border-radius: 4px; font-size: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         
+        /* 基本資訊：標籤在上、內容在下、無邊框 */
+        .info-block { margin-bottom: 12px; }
+        .info-title { font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+        .info-text {
+            display: block;
+            width: 100%;
+            min-height: 24px;
+            font-size: 16px;
+            outline: none;
+            background: transparent;
+            word-break: break-all;
+            white-space: pre-wrap;
+            padding: 2px 0;
+        }
+        .info-text:empty:before {
+            content: attr(placeholder);
+            color: #aaa;
+        }
+
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; table-layout: fixed; }
         th, td { border: 1px solid #ccc; padding: 8px 5px; vertical-align: top; word-wrap: break-word; overflow: visible; }
         th { background: #f2f2f2; }
         
-        input[type="text"], input[type="date"], textarea { 
+        textarea { 
             width: 95%; border: 1px solid #ccc; padding: 8px; border-radius: 4px; font-size: 16px; 
             background: transparent; outline: none; 
         }
 
-        /* 可自動伸縮的底線輸入框（用於表格及細項） */
+        /* 表格內專用的動態伸縮底線輸入框 */
         .auto-input {
             display: inline-block;
             min-width: 50px;
@@ -46,8 +65,8 @@
             font-size: 13px;
             outline: none;
             background: transparent;
-            white-space: pre-wrap;     /* 支援換行 */
-            word-break: break-all;      /* 支援長文字折行不被擋住 */
+            white-space: pre-wrap;
+            word-break: break-all;
             vertical-align: bottom;
         }
         
@@ -73,12 +92,12 @@
         .btn-clear { background: #666; color: white; padding: 8px 15px; border: none; border-radius: 4px; font-size: 12px; margin-top: 5px; cursor: pointer; }
         .btn-add-row { background: #28a745; color: white; border: none; border-radius: 3px; padding: 2px 6px; font-size: 11px; cursor: pointer; margin-left: 5px; }
 
-        /* 列印優化：確保輸入框內容與顏色正確顯示 */
+        /* 列印優化 */
         @media print { 
             .btn-group, .btn-clear, .btn-add-row { display: none !important; } 
             body { background: white; padding: 0; } 
             .page { box-shadow: none; border: none; padding: 0; } 
-            input, textarea { border: none !important; padding: 0 !important; } 
+            textarea { border: none !important; padding: 0 !important; } 
             .auto-input { border-bottom: 1px solid #000 !important; }
             .section-title { background: var(--rex-blue) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } 
         }
@@ -92,13 +111,28 @@
         <p style="font-size:11px; margin-top:5px;">新北市板橋區四川路二段269號12F | (02)2950-6881</p>
     </div>
 
-    <!-- 原始基本資訊排版 -->
+    <!-- 一、基本資訊（完全對照截圖的兩行式無框排版） -->
     <div class="section-title">一、基本資訊</div>
-    <div style="padding:10px 0;">
-        <p>業主：<input type="text" placeholder="請輸入姓名" style="width: 80%;"></p>
-        <p>檢測地址：<input type="text" value="台北市內湖區康寧路三段165巷14弄7號" style="width: 80%;"></p>
-        <p>檢測日期：<input type="date" id="currentDate" style="width: auto;"></p>
-        <p>檢測人員：<input type="text" value="黃慶軒" style="width: 80%;"></p>
+    <div style="padding:15px 5px 5px 5px;">
+        <div class="info-block">
+            <div class="info-title">業主：</div>
+            <div class="info-text" contenteditable="true" placeholder="請輸入業主姓名">陳小燕</div>
+        </div>
+
+        <div class="info-block">
+            <div class="info-title">檢測地址：</div>
+            <div class="info-text" contenteditable="true" placeholder="請輸入檢測地址">新北市三重區過圳街18號9樓之九</div>
+        </div>
+
+        <div class="info-block">
+            <div class="info-title">檢測日期：</div>
+            <div class="info-text" contenteditable="true" id="dateText">2026年7月23日</div>
+        </div>
+
+        <div class="info-block">
+            <div class="info-title">檢測人員：</div>
+            <div class="info-text" contenteditable="true" placeholder="請輸入人員姓名">黃慶軒</div>
+        </div>
     </div>
 
     <div class="section-title">二、滲漏檢測表</div>
@@ -133,10 +167,10 @@
 
     <div class="section-title">五、費用及收款方式</div>
     <div style="padding:10px 0;">
-        <p>本次收費：NTD$ <input type="text" style="width:100px; border-bottom:1px solid #ccc;" value="20000"> 元</p>
+        <p>本次收費：NTD$ <input type="text" style="width:100px; border:none; border-bottom:1px solid #ccc; font-size:16px;" value="20000"> 元</p>
         <p>收款方式：
             <input type="checkbox"> 現金 
-            <input type="checkbox"> 匯款(末五碼：<input type="text" style="width:80px; border:none; border-bottom:1px solid #ccc;">)
+            <input type="checkbox"> 匯款(末五碼：<input type="text" style="width:80px; border:none; border-bottom:1px solid #ccc; font-size:16px;">)
         </p>
     </div>
 
@@ -156,6 +190,10 @@
 <script>
     const zones = ["房間", "廚房", "衛浴", "客廳", "陽台", "走廊玄關", "屋頂", "其他"];
     let zoneCount = 0;
+
+    // 自動帶入今天日期 (格式: YYYY年MM月DD日)
+    const today = new Date();
+    document.getElementById('dateText').innerText = `${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日`;
 
     // 動態生成單一地點欄位
     function createRowHTML(index, name = "", isCustom = false) {
@@ -210,9 +248,6 @@
     const canvas = document.getElementById("sig-canvas");
     const ctx = canvas.getContext("2d");
     let drawing = false;
-
-    // 自動設定今天日期
-    document.getElementById('currentDate').valueAsDate = new Date();
 
     function resizeCanvas() {
         const container = canvas.parentElement;
